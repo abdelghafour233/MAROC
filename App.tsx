@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import CategoryPage from './pages/CategoryPage';
+import ProductPage from './pages/ProductPage';
+import OrderModal from './components/OrderModal';
+import { Product } from './types';
+
+const App: React.FC = () => {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleBuyClick = (product: Product) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setTimeout(() => setSelectedProduct(null), 300); // Clear after animation
+  };
+
+  return (
+    <Router>
+      <div className="min-h-screen flex flex-col font-sans bg-gray-50" dir="rtl">
+        <Navbar />
+        
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home onBuyClick={handleBuyClick} />} />
+            <Route path="/category/:id" element={<CategoryPage onBuyClick={handleBuyClick} />} />
+            <Route path="/product/:id" element={<ProductPage onBuyClick={handleBuyClick} />} />
+          </Routes>
+        </main>
+
+        <Footer />
+
+        <OrderModal 
+          product={selectedProduct} 
+          isOpen={isModalOpen} 
+          onClose={handleCloseModal} 
+        />
+      </div>
+    </Router>
+  );
+};
+
+export default App;
