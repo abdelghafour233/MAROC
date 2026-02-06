@@ -22,3 +22,16 @@ export interface OrderDetails {
   phone: string;
   productId: string;
 }
+
+export interface Order extends OrderDetails {
+  id: string;
+  date: string;
+  status: 'pending' | 'confirmed' | 'shipped';
+  total: number;
+  productName: string;
+}
+
+export interface AppSettings {
+  facebookPixelId: string;
+  googleSheetUrl: string;
+}

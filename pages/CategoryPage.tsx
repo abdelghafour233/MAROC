@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
-import { PRODUCTS, CATEGORIES } from '../data';
+import { CATEGORIES } from '../data';
+import { getProducts } from '../utils/storage';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
 
@@ -10,13 +11,19 @@ interface CategoryPageProps {
 
 const CategoryPage: React.FC<CategoryPageProps> = ({ onBuyClick }) => {
   const { id } = useParams<{ id: string }>();
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    setProducts(getProducts());
+  }, []);
+
   const category = CATEGORIES.find(c => c.id === id);
   
   if (!category) {
     return <Navigate to="/" />;
   }
 
-  const categoryProducts = PRODUCTS.filter(p => p.category === id);
+  const categoryProducts = products.filter(p => p.category === id);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

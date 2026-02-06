@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, PRODUCTS } from '../data';
+import { CATEGORIES } from '../data';
+import { getProducts } from '../utils/storage';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
 
@@ -9,8 +10,14 @@ interface HomeProps {
 }
 
 const Home: React.FC<HomeProps> = ({ onBuyClick }) => {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    setProducts(getProducts());
+  }, []);
+
   // Show first 4 products as featured
-  const featuredProducts = PRODUCTS.slice(0, 4);
+  const featuredProducts = products.slice(0, 4);
 
   return (
     <div>
@@ -74,8 +81,8 @@ const Home: React.FC<HomeProps> = ({ onBuyClick }) => {
           </div>
         </section>
 
-        {/* Features / Trust Badges */}
-        <section className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 border-t dark:border-gray-700 pt-10">
+        {/* Trust Badges... (Kept as is) */}
+         <section className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 border-t dark:border-gray-700 pt-10">
           <div className="text-center p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
             <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
