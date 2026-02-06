@@ -20,9 +20,9 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ onBuyClick }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="mb-10 text-center md:text-right border-b pb-6">
-        <h1 className="text-3xl font-bold text-gray-900">{category.name}</h1>
-        <p className="text-gray-500 mt-2">عدد المنتجات: {categoryProducts.length}</p>
+      <div className="mb-10 text-center md:text-right border-b dark:border-gray-700 pb-6">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{category.name}</h1>
+        <p className="text-gray-500 dark:text-gray-400 mt-2">عدد المنتجات: {categoryProducts.length}</p>
       </div>
 
       {categoryProducts.length > 0 ? (
@@ -32,8 +32,8 @@ const CategoryPage: React.FC<CategoryPageProps> = ({ onBuyClick }) => {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 bg-white rounded-lg shadow-sm">
-          <p className="text-xl text-gray-500">لا توجد منتجات في هذا القسم حالياً.</p>
+        <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+          <p className="text-xl text-gray-500 dark:text-gray-400">لا توجد منتجات في هذا القسم حالياً.</p>
         </div>
       )}
     </div>

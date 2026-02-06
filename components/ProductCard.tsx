@@ -9,8 +9,8 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, onBuyClick }) => {
   return (
-    <div className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden border border-gray-100 flex flex-col h-full">
-      <Link to={`/product/${product.id}`} className="block relative group aspect-[4/3] overflow-hidden bg-gray-100">
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700 flex flex-col h-full">
+      <Link to={`/product/${product.id}`} className="block relative group aspect-[4/3] overflow-hidden bg-gray-100 dark:bg-gray-700">
         <img 
           src={product.image} 
           alt={product.name} 
@@ -25,10 +25,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onBuyClick }) => {
       
       <div className="p-4 flex-1 flex flex-col">
         <Link to={`/product/${product.id}`} className="block">
-          <h3 className="text-lg font-bold text-gray-900 mb-1 line-clamp-2 hover:text-primary-700">{product.name}</h3>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1 line-clamp-2 hover:text-primary-700 dark:hover:text-primary-400 transition-colors">{product.name}</h3>
         </Link>
         <div className="flex items-center gap-2 mb-4">
-          <span className="text-xl font-extrabold text-primary-700">{product.price} د.م.</span>
+          <span className="text-xl font-extrabold text-primary-700 dark:text-primary-400">{product.price} د.م.</span>
           {product.oldPrice && (
             <span className="text-sm text-gray-400 line-through decoration-red-500">{product.oldPrice} د.م.</span>
           )}

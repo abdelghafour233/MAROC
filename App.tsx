@@ -24,7 +24,7 @@ const App: React.FC = () => {
 
   return (
     <Router>
-      <div className="min-h-screen flex flex-col font-sans bg-gray-50" dir="rtl">
+      <div className="min-h-screen flex flex-col font-sans bg-gray-50 dark:bg-gray-900 transition-colors duration-200" dir="rtl">
         <Navbar />
         
         <main className="flex-grow">
